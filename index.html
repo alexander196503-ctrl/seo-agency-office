@@ -160,9 +160,9 @@ header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-cont
   color:var(--ink2);background:var(--surface2);border:1px solid var(--line);
   border-radius:6px;padding:3px 8px;align-self:flex-start}
 .model i{width:8px;height:8px;border-radius:2px;flex:none}
-.m-claude{background:#d97757}.m-gpt{background:#19a37f}.m-gemini{background:#4e8df6}.m-code{background:#8b5cf6}
-/* реальные рантаймы: Opus / Sonnet / Haiku — контур A (Claude), GPT — контур B (внешний) */
-.m-opus{background:#d97757}.m-sonnet{background:#e8a87c}.m-haiku{background:#c4b5a0}
+.m-astra{background:#8b5cf6}.m-sol{background:#19a37f}.m-terra{background:#4e8df6}
+
+
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:var(--ink2);
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 .legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:baseline}
@@ -250,10 +250,10 @@ footer .mono{font-size:10.5px}
   <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">
     <h1>СЕО агенство — офис</h1>
     <span class="chip wait">исследовательская фаза</span>
-    <span class="chip ok">17 ролей · все на Opus 5</span>
+    <span class="chip ok">16 специалистов</span>
     <span class="chip wait">2 директора</span>
     <span class="chip idle">16 баз знаний</span>
-    <span class="asof">2026-08-08</span>
+    <span class="asof">Модели на 02.12.2026</span>
   </div>
 </header>
 
@@ -265,25 +265,25 @@ footer .mono{font-size:10.5px}
 </div>
 
 <div class="legend">
-  <span><b>Рантаймы:</b></span>
-  <span><i class="m-opus"></i>Claude <b>Opus 5</b> — все <b>17 ролей</b>. Haiku не используется, нижняя граница — Sonnet 5</span>
-  <span><i class="m-gpt"></i><b>gpt-5.6-sol</b> — директор-дубль через Codex MCP, <b>по подписке ChatGPT, без оплаты API</b></span>
+  <span><b>Модели ChatGPT</b></span>
+  <span><i class="m-astra"></i>Astra</span>
+  <span><i class="m-sol"></i>Sol</span> <span><i class="m-terra"></i>Terra</span>
 </div>
 
 <div class="room-auto" style="margin:0">
-  Значок <b style="background:var(--ok);color:#fff;border-radius:4px;padding:1px 4px;font-size:9px">RT</b> на столе = роль собрана как исполняемый runtime-агент в <span class="mono">.claude/agents/</span>. Остальные пока живут как скилл — системный промпт, который надо запускать вручную. Полная карта «агент → модель → рантайм» — <span class="mono">projects/СЕО агенство/runtime-map.md</span>.
+  Модель и уровень рассуждения каждого сотрудника указаны на его столе и в карточке. Полный список назначений — <span class="mono">projects/СЕО агенство/modeli-rolej.md</span>.
 </div>
 
 <section class="reception">
   <div class="head">
     <h2>Приёмная — поставить задачу агентству</h2>
-    <small>Задачи принимает SEO Director (оркестратор). Он распределяет работу, собирает результат и сверяется с директором-дублем на другом рантайме.</small>
+    <small>Директор А распределяет задачи и собирает результаты. Директор Б формирует своё заключение в отдельной сессии.</small>
   </div>
   <div class="console">
     <textarea id="bigQ" placeholder="Например: продвинь сайт example.ru по Москве — цель 30 лидов в месяц. Или: проверь, почему просели позиции в Яндексе."></textarea>
     <button class="btn" id="bigAsk">📋 Отправить задачу директору</button>
     <textarea id="bigPrompt" readonly hidden style="min-height:110px;font-family:var(--mono);font-size:11.5px"></textarea>
-    <small>Кнопка копирует готовое поручение директору — вставь его в чат Claude. Директор разберёт задачу, привлечёт отделы и вернёт план и результат сюда, на эту карту.</small>
+    <small>Скопируй поручение и вставь его в Codex.</small>
     <div class="lastq" id="dirLastQ" hidden></div>
   </div>
   <div class="dir-side" id="receptionDesks"></div>
@@ -307,9 +307,9 @@ footer .mono{font-size:10.5px}
       <div class="row"><span class="chip wait">ожидает запуска</span><span class="owner">owner: Trend Monitor → Director</span></div>
     </div>
     <div class="task">
-      <h3>Runtime-агент Director</h3>
-      <p>Собрать оркестратора как исполняемого агента: раздаёт задачи, собирает и проверяет выводы, обрабатывает аналитику, решает. Без него 4 живых агента запускаются только вручную.</p>
-      <div class="row"><span class="chip wait">следующий шаг</span><span class="owner">owner: владелец + Director</span></div>
+      <h3>Руководство агентства</h3>
+      <p>Директор А ставит задачи специалистам, директор Б независимо проверяет решение по отдельному брифу.</p>
+      <div class="row"><span class="chip ok">роли назначены</span></div>
     </div>
     <div class="task">
       <h3>Аудит n8n-цепочек ×3</h3>
@@ -358,8 +358,8 @@ footer .mono{font-size:10.5px}
 </section>
 
 <footer>
-  Модели закреплены по функциям (<span class="mono">projects/СЕО агенство/CLAUDE.md</span>); замена — только через golden-set/eval и rollback.
-  Страница статичная: поручения и вопросы копируются в буфер и отправляются через чат Claude. Ноль затрат: GitHub Pages, исходник в Obsidian-vault.
+  Назначение каждого сотрудника задаёт реестр <span class="mono">projects/СЕО агенство/modeli-rolej.md</span>.
+  Офис готовит поручения для Codex.
   <br>Ссылки на скиллы и базы открываются через <span class="mono">obsidian://</span> — работают на компьютере, где установлен Obsidian с vault <span class="mono">Хранилище1</span>.
 </footer>
 </div>
@@ -400,9 +400,9 @@ footer .mono{font-size:10.5px}
   <div class="ask">
     <label for="dQ">Спросить этого агента лично</label>
     <textarea id="dQ" placeholder="Например: какие три самых рискованных места в наших n8n-цепочках?"></textarea>
-    <button class="btn" id="dAsk">Скопировать вопрос для Claude</button>
+    <button class="btn" id="dAsk">Скопировать вопрос для Codex</button>
     <textarea id="dPrompt" readonly hidden style="min-height:110px;font-family:var(--mono);font-size:11.5px"></textarea>
-    <small>Вопрос копируется в буфер — вставь его в чат Claude, и агент ответит в своей роли. Обычные задачи лучше ставить директору в приёмной.</small>
+    <small>Вставь скопированное поручение в Codex. Общую задачу агентству можно поставить директору в приёмной.</small>
   </div>
 </aside>
 <div class="toast" id="toast"></div>
@@ -415,99 +415,99 @@ const VAULT = "Хранилище1";
 /* Поля агента:
    skill — путь к системному промпту роли в vault
    kb    — путь к его базе знаний (null = своей базы пока нет)
-   rt    — true, если роль уже собрана как исполняемый runtime-агент в .claude/agents/ */
+   rt    — роль доступна для запуска в Codex */
 const STAFF = {
   director:{name:"SEO Director", role:"Оркестратор: принимает задачи, раздаёт работу агентам, собирает и проверяет их выводы, обрабатывает аналитику и принимает решение", code:"SEO-01",
-    model:"Claude Opus 5 · оркестратор", mc:"m-opus", base:["ok","принимает задачи"],
-    act:"> приёмная открыта — жду задачу", rt:false,
-    skill:"memory/skills/seo-strategist.md", kb:"wiki/seo-kb/factor-priority-model.md", kbName:"Модель приоритетов v1.2",
+    id:"seo-director", model:"gpt-6.2-astra", effort:"xhigh", mc:"m-astra", base:["ok","принимает задачи"],
+    act:"> приёмная открыта — жду задачу", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-director.md", kb:"wiki/seo-kb/factor-priority-model.md", kbName:"Модель приоритетов v1.2",
     kbAll:true,
     look:{skin:"#e0ac7e",hair:"#3a3f47",style:"short",shirt:"#39506b",acc:"beard"}},
-  directorb:{name:"SEO Director — дубль", role:"Второй директор на другом рантайме. Формирует выводы независимо, ДО того как увидит выводы первого. Согласие без собственного вывода аннулирует результат", code:"SEO-01B",
-    model:"gpt-5.6-sol · по подписке", mc:"m-gpt", base:["ok","Codex MCP подключён"],
-    act:"> gpt-5.6-sol · reasoning xhigh", rt:false,
-    skill:"memory/skills/seo-strategist.md", kb:"projects/СЕО агенство/dual-director-protocol.md", kbName:"Протокол двух директоров",
+  directorb:{name:"SEO Director — дубль", role:"Второй директор в отдельной сессии Codex. Формирует выводы независимо, ДО того как увидит выводы первого. Согласие без собственного вывода аннулирует результат", code:"SEO-01B",
+    id:"seo-director-b", model:"gpt-6.2-sol", effort:"max", mc:"m-sol", base:["ok","принимает бриф"],
+    act:"> ожидает независимый бриф", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-director-b.md", kb:"projects/СЕО агенство/dual-director-protocol.md", kbName:"Протокол двух директоров",
     kbAll:true,
     look:{skin:"#f7d6b3",hair:"#4a4f57",style:"short",shirt:"#2f6b52",acc:"glasses"}},
   pm:{name:"Client PM / Orchestrator", role:"Правая рука директора: HANDOFF, сроки, зависимости, карточки агентов, отчётность перед клиентом", code:"SEO-13",
-    model:"Claude Opus 5", mc:"m-opus", base:["ok","ведёт HANDOFF"],
-    act:"> handoff.sync — 2026-08-07", rt:false,
-    skill:"memory/skills/seo-client-pm.md", kb:"wiki/seo-kb/kb-agency-operations.md", kbName:"Сроки, экономика и процессы",
+    id:"seo-client-pm", model:"gpt-6.2-astra", effort:"max", mc:"m-astra", base:["ok","ведёт HANDOFF"],
+    act:"> handoff.sync — 2026-08-07", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-client-pm.md", kb:"wiki/seo-kb/kb-agency-operations.md", kbName:"Сроки, экономика и процессы",
     look:{skin:"#f2c9a0",hair:"#7a4a21",style:"bun",shirt:"#7a4f8a",acc:"headset"}},
   google:{name:"Google SEO Specialist", role:"Модель ранжирования Google: индексация, ссылки, апдейты, разбор утечки документации", code:"SEO-02",
-    model:"Claude Opus 5 + веб-поиск", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание задачи", rt:false,
-    skill:"memory/skills/seo-google-specialist.md", kb:"wiki/seo-kb/kb-google.md", kbName:"База знаний: Google",
+    id:"seo-google-specialist", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание задачи", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-google-specialist.md", kb:"wiki/seo-kb/kb-google.md", kbName:"База знаний: Google",
     look:{skin:"#c68b59",hair:"#20242a",style:"short",shirt:"#2f7d5a",acc:"glasses"}},
   yandex:{name:"Yandex SEO Specialist", role:"Регионы, коммерческие и поведенческие сигналы, Вебмастер", code:"SEO-03",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание задачи", rt:false,
-    skill:"memory/skills/seo-yandex-specialist.md", kb:"wiki/seo-kb/kb-yandex.md", kbName:"База знаний: Яндекс",
+    id:"seo-yandex-specialist", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание задачи", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-yandex-specialist.md", kb:"wiki/seo-kb/kb-yandex.md", kbName:"База знаний: Яндекс",
     look:{skin:"#f7d6b3",hair:"#c7a14a",style:"short",shirt:"#a8452e",acc:"none"}},
   geo:{name:"GEO / AEO Specialist", role:"AI Overviews, Алиса, ChatGPT, Perplexity: цитируемость", code:"SEO-04",
-    model:"Claude Opus 5 + браузер", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание задачи", rt:false,
-    skill:"memory/skills/seo-geo-specialist.md", kb:"wiki/seo-kb/kb-geo-aeo.md", kbName:"База знаний: GEO/AEO",
+    id:"seo-geo-specialist", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание задачи", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-geo-specialist.md", kb:"wiki/seo-kb/kb-geo-aeo.md", kbName:"База знаний: GEO/AEO",
     look:{skin:"#8d5a3b",hair:"#14161a",style:"curly",shirt:"#3b6ea5",acc:"none"}},
   analyst:{name:"Data Analyst", role:"GSC, GA4, Метрика, CRM: гипотезы и контрольные группы", code:"SEO-05",
-    model:"Claude Opus 5 + Node", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание read-only данных", rt:false,
-    skill:"memory/skills/seo-data-analyst.md", kb:null,
+    id:"seo-data-analyst", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание read-only данных", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-data-analyst.md", kb:null,
     look:{skin:"#f2c9a0",hair:"#4a3627",style:"long",shirt:"#356d6b",acc:"glasses"}},
   researcher:{name:"Niche & Competitor Researcher", role:"Проходимость ниши, ручной разбор топа, структура спроса, золотые запросы, пороги входа", code:"SEO-07",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
+    id:"seo-niche-researcher", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
     act:"> ожидание задачи", rt:true,
-    skill:"memory/skills/seo-niche-researcher.md", kb:"wiki/seo-kb/kb-competitor-research.md", kbName:"База знаний: ниша и конкуренты",
+    skill:"projects/СЕО агенство/roles/seo-niche-researcher.md", kb:"wiki/seo-kb/kb-competitor-research.md", kbName:"База знаний: ниша и конкуренты",
     look:{skin:"#e0ac7e",hair:"#20242a",style:"cap",cap:"#b4562f",shirt:"#5a6472",acc:"none"}},
   trend:{name:"Trend Monitor / Curator", role:"Глава базы знаний: смотрит заданных инфлюенсеров (YouTube, Telegram, блоги), датирует и грейдит находки, обновляет playbook агентов", code:"SEO-12",
-    model:"Claude Opus 5", mc:"m-opus", base:["ok","мониторинг источников"],
-    act:"> обход: Шестаков TG/YT · кейсы", rt:false,
-    skill:"memory/skills/seo-trend-monitor.md", kb:"projects/СЕО агенство/sources-monitoring.md", kbName:"Реестр источников",
+    id:"seo-trend-monitor", model:"gpt-6.1-terra", effort:"xhigh", mc:"m-terra", base:["ok","мониторинг источников"],
+    act:"> обход: Шестаков TG/YT · кейсы", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-trend-monitor.md", kb:"projects/СЕО агенство/sources-monitoring.md", kbName:"Реестр источников",
     look:{skin:"#f7d6b3",hair:"#8a3324",style:"bun",shirt:"#b07d2b",acc:"headset"}},
   tech:{name:"Tech-SEO / CMS Engineer", role:"Техаудит, код, CMS, счётчики, диагностика падений, подготовка к релизу", code:"SEO-06",
-    model:"Claude Opus 5 + краулер", mc:"m-opus", base:["idle","ожидает"],
+    id:"seo-tech-auditor", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
     act:"> эталонный агент, грейд A", rt:true,
-    skill:"memory/skills/seo-tech-auditor.md", kb:"wiki/seo-kb/kb-tech.md", kbName:"База знаний: техническое SEO",
+    skill:"projects/СЕО агенство/roles/seo-tech-auditor.md", kb:"wiki/seo-kb/kb-tech.md", kbName:"База знаний: техническое SEO",
     look:{skin:"#c68b59",hair:"#20242a",style:"short",shirt:"#44506b",acc:"glasses"}},
   content:{name:"Content Strategist / Editor", role:"Редполитика, бриф, редактура, приёмка содержания + вердикт по частоте публикаций", code:"SEO-08",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание брифа", rt:false,
-    skill:"memory/skills/seo-content-editor.md", kb:"wiki/seo-kb/kb-content.md", kbName:"База знаний: контент и E-E-A-T",
+    id:"seo-content-editor", model:"gpt-6.2-sol", effort:"xhigh", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание брифа", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-content-editor.md", kb:"wiki/seo-kb/kb-content.md", kbName:"База знаний: контент и E-E-A-T",
     look:{skin:"#f2c9a0",hair:"#2c2118",style:"long",shirt:"#8a4f6d",acc:"none"}},
   sme:{name:"SME Reviewer", role:"Независимый фактчек: новые знания перед записью в базу и контент перед публикацией; обязателен для YMYL", code:"SEO-09",
-    model:"Claude Opus 5 · YMYL → Sol 5.6", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание материалов", rt:false,
-    skill:"memory/skills/seo-subject-matter-expert.md", kb:null,
+    id:"seo-subject-matter-expert", model:"gpt-6.1-terra", effort:"xhigh", mc:"m-terra", base:["idle","ожидает"],
+    act:"> ожидание материалов", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-subject-matter-expert.md", kb:null,
     look:{skin:"#e0ac7e",hair:"#9aa1ab",style:"bald",shirt:"#5f6b52",acc:"beard"}},
   links:{name:"Link Builder / Digital PR", role:"Earned media, доноры, анкоры, темп прироста по паттерну ниши", code:"SEO-10",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание задачи", rt:false,
-    skill:"memory/skills/seo-linkbuilder.md", kb:"wiki/seo-kb/kb-links.md", kbName:"База знаний: ссылки и Digital PR",
+    id:"seo-linkbuilder", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание задачи", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-linkbuilder.md", kb:"wiki/seo-kb/kb-links.md", kbName:"База знаний: ссылки и Digital PR",
     look:{skin:"#8d5a3b",hair:"#14161a",style:"short",shirt:"#a8632e",acc:"none"}},
   cro:{name:"CRO / Behavioral", role:"Сниппет → визит → лид; первый экран, мобильная версия, УТП, поведенческие эксперименты", code:"SEO-11",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание задачи", rt:false,
-    skill:"memory/skills/seo-cro-behavioral.md", kb:"wiki/seo-kb/kb-cro-behavioral.md", kbName:"База знаний: конверсия и поведение",
+    id:"seo-cro-behavioral", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
+    act:"> ожидание задачи", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-cro-behavioral.md", kb:"wiki/seo-kb/kb-cro-behavioral.md", kbName:"База знаний: конверсия и поведение",
     look:{skin:"#f7d6b3",hair:"#6b4a86",style:"curly",shirt:"#2e6b8a",acc:"glasses"}},
   local:{name:"Local SEO Specialist", role:"Яндекс Карты, 2ГИС, Google Business Profile, NAP-консистентность, гео-посадочные", code:"SEO-16",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
+    id:"seo-local-specialist", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
     act:"> ожидание задачи", rt:true,
-    skill:"memory/skills/seo-local-specialist.md", kb:"wiki/seo-kb/kb-local-seo.md", kbName:"База знаний: локальное SEO",
+    skill:"projects/СЕО агенство/roles/seo-local-specialist.md", kb:"wiki/seo-kb/kb-local-seo.md", kbName:"База знаний: локальное SEO",
     look:{skin:"#f2c9a0",hair:"#3f2e1e",style:"bun",shirt:"#2f7d7d",acc:"none"}},
   orm:{name:"ORM / SERM Specialist", role:"Брендовая выдача, отзывы, работа с негативом. Отзывы = коммерческий фактор Яндекса и компонент траста", code:"SEO-17",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
+    id:"seo-orm-serm", model:"gpt-6.1-sol", effort:"high", mc:"m-sol", base:["idle","ожидает"],
     act:"> ожидание задачи", rt:true,
-    skill:"memory/skills/seo-orm-serm.md", kb:"wiki/seo-kb/kb-orm-serm.md", kbName:"База знаний: репутация и SERM",
+    skill:"projects/СЕО агенство/roles/seo-orm-serm.md", kb:"wiki/seo-kb/kb-orm-serm.md", kbName:"База знаний: репутация и SERM",
     look:{skin:"#c68b59",hair:"#5a3a7a",style:"long",shirt:"#8a5a2e",acc:"glasses"}},
   qa:{name:"QA / Risk Controller", role:"Независимая приёмка, риск-гейты, запрет самоприёмки", code:"SEO-14",
-    model:"Claude Opus 5 · отд. сессия", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание артефактов", rt:false,
-    skill:"memory/skills/seo-qa-risk.md", kb:"wiki/seo-kb/kb-disputed-methods.md", kbName:"База знаний: спорные методы",
+    id:"seo-qa-risk", model:"gpt-6.2-astra", effort:"high", mc:"m-astra", base:["idle","ожидает"],
+    act:"> ожидание артефактов", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-qa-risk.md", kb:"wiki/seo-kb/kb-disputed-methods.md", kbName:"База знаний: спорные методы",
     look:{skin:"#e0ac7e",hair:"#3a3f47",style:"short",shirt:"#70444a",acc:"headset"}},
   release:{name:"Release Engineer", role:"Staging/draft, версии, выпуск, post-check, rollback", code:"SEO-15",
-    model:"Claude Opus 5", mc:"m-opus", base:["idle","ожидает"],
-    act:"> ожидание релиза", rt:false,
-    skill:"memory/skills/seo-release-engineer.md", kb:null,
+    id:"seo-release-engineer", model:"gpt-6.2-astra", effort:"max", mc:"m-astra", base:["idle","ожидает"],
+    act:"> ожидание релиза", rt:true,
+    skill:"projects/СЕО агенство/roles/seo-release-engineer.md", kb:null,
     look:{skin:"#c68b59",hair:"#20242a",style:"cap",cap:"#2f5d43",shirt:"#3d4a5c",acc:"none"}}
 };
 
@@ -566,8 +566,8 @@ function deskCard(id){
   c.className = "desk-card" + (s.base[0]==="ok" ? " base-ok" : "");
   c.dataset.a = id;
   c.innerHTML = personSVG({...s.look})
-    + (s.rt ? `<span class="rt" title="Роль собрана как исполняемый runtime-агент">RT</span>` : "")
-    + `<b>${s.name}</b><span class="mdl">${s.model}</span><span class="act">${s.act}</span>`;
+    + (s.rt ? `<span class="rt" title="Роль настроена в Codex">RT</span>` : "")
+    + `<b>${s.name}</b><span class="mdl">${s.model} · ${s.effort}</span><span class="act">${s.act}</span>`;
   c.addEventListener("click", ()=>openDrawer(id));
   return c;
 }
@@ -640,14 +640,22 @@ async function copyOrReveal(text, revealEl){
 }
 
 /* ---------- director console ---------- */
+function roleRequest(staff, question) {
+  const assignment = `Запусти роль ${staff.id} SEO-агентства в свежей сессии Codex. Модель ${staff.model}, reasoning_effort ${staff.effort}.\n`;
+  const instructions = `Используй карточку ${staff.skill} и передай сотруднику текст задания.\n`;
+  const scope = staff.id === "seo-director-b"
+    ? "Для директора Б подготовь отдельный нейтральный бриф. Передай только его собственную инструкцию и исходные факты, без истории чата и выводов директора А."
+    : "Соблюдай полномочия роли и правила агентства. Директор А распределяет задачи по рабочему реестру.";
+  return assignment + instructions + scope + "\n\nЗадание владельца\n" + question;
+}
 document.getElementById("bigAsk").addEventListener("click", async ()=>{
   const q = document.getElementById("bigQ").value.trim();
   if(!q){ showToast("Сначала опиши задачу для директора."); return; }
-  const prompt = `Новая задача для SEO-агентства «СЕО агенство» (Obsidian-vault, projects/СЕО агенство).\nПрими её в роли SEO Director / оркестратора (SEO-01, skill seo-strategist, модель по функции: максимальный reasoning).\nПорядок: разбери задачу, задай владельцу уточняющие вопросы при необходимости, распредели работу по профильным Senior-агентам (Google/Yandex/GEO, данные и семантика, производство, QA/релиз), собери их результаты и дай сводный план с гейтами G0–G6, рисками и следующими шагами. Обнови статусы на офисной карте (dashboard.html) и HANDOFF.\n\nЗадача владельца: ${q}`;
+  const prompt = roleRequest(STAFF.director, q);
   const ok = await copyOrReveal(prompt, document.getElementById("bigPrompt"));
   localStorage.setItem("q_director_task", q);
   renderDirLastQ();
-  showToast(ok ? "Поручение директору скопировано — вставь его в чат Claude." : "Буфер недоступен — текст поручения выделен ниже, скопируй вручную.");
+  showToast(ok ? "Поручение директору скопировано — вставь его в чат Codex." : "Буфер недоступен — текст поручения выделен ниже, скопируй вручную.");
 });
 function renderDirLastQ(){
   const lq = localStorage.getItem("q_director_task");
@@ -670,10 +678,10 @@ function openDrawer(id){
   drawerId = id;
   const s = STAFF[id];
   const card = document.querySelector('.desk-card[data-a="'+id+'"]');
-  document.getElementById("dCode").textContent = s.code + " · memory/skills";
+  document.getElementById("dCode").textContent = s.code + " · Codex";
   document.getElementById("dName").textContent = s.name;
   document.getElementById("dRole").textContent = s.role;
-  document.getElementById("dModel").innerHTML = `<i class="${s.mc}"></i>${s.model}`;
+  document.getElementById("dModel").innerHTML = `<i class="${s.mc}"></i>${s.model} · ${s.effort}`;
   const st = statusOf(id);
   const dS = document.getElementById("dStatus");
   dS.className = "chip " + st[0]; dS.textContent = st[1];
@@ -730,10 +738,10 @@ document.getElementById("dAsk").addEventListener("click", async ()=>{
   const q = document.getElementById("dQ").value.trim();
   if(!q){ showToast("Сначала напиши вопрос."); return; }
   const s = STAFF[drawerId];
-  const prompt = `Вопрос агенту SEO-агентства.\nРоль: ${s.name} (${s.code}, skill из memory/skills, модель по функции: ${s.model}).\nОтветь в этой роли по правилам проекта «СЕО агенство» (Senior-уровень, доказательность, без выдумывания фактов).\n\nВопрос: ${q}`;
+  const prompt = roleRequest(s, q);
   const ok = await copyOrReveal(prompt, document.getElementById("dPrompt"));
   localStorage.setItem("q_"+drawerId, q);
-  showToast(ok ? "Вопрос скопирован — вставь его в чат Claude." : "Буфер недоступен — промпт выделен ниже, скопируй вручную.");
+  showToast(ok ? "Вопрос скопирован — вставь его в чат Codex." : "Буфер недоступен — промпт выделен ниже, скопируй вручную.");
 });
 
 /* ---------- simulator ---------- */
