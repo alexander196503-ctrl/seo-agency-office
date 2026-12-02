@@ -1,9 +1,8 @@
 # СЕО агенство — операционный офис
 
-Визуальная карта AI-SEO-агентства: 15 Senior-агентов по отделам, приёмная директора-оркестратора,
-гейты G0–G6, подчинённые модули автоматики и демо-сценарии прохождения задач.
+В офисе работают два директора и 16 специалистов. Карточки показывают модель ChatGPT, уровень рассуждения и поручение для запуска в Codex.
 
-**Живая страница (GitHub Pages):** `https://<username>.github.io/seo-agency-office/`
+[Открыть офис SEO-агентства](https://alexander196503-ctrl.github.io/seo-agency-office/)
 
 ## Что это
 
@@ -11,11 +10,12 @@
 
 | Отдел | Агенты |
 |---|---|
-| Приёмная | SEO Director (SEO-01), Client PM (SEO-13) |
+| Приёмная | Директор А (SEO-01), независимый директор Б (SEO-01B), Client PM (SEO-13) |
 | Поисковые системы | Google (SEO-02), Yandex (SEO-03), GEO/AEO (SEO-04) |
 | Исследования и данные | Data Analyst (SEO-05), Keyword Researcher (SEO-07) |
 | База знаний | Trend Monitor (SEO-12), SME Reviewer (SEO-09) |
 | Производство | Tech-SEO (SEO-06), Content Editor (SEO-08), Link Builder (SEO-10), CRO (SEO-11) |
+| Присутствие и репутация | Local SEO (SEO-16), ORM/SERM (SEO-17) |
 | Контроль и релизы | QA/Risk (SEO-14), Release Engineer (SEO-15) |
 
 Модули вне штата: n8n Content Production, SEO Data Ingestion, OpenClaw Collector,
